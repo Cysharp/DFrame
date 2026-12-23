@@ -2,7 +2,7 @@
     "name": "com.cysharp.dframe",
     "displayName": "DFrame",
     "author": { "name": "Cysharp, Inc.", "url": "http://cysharp.com/" },
-    "version": "2.0.0",
+    "version": "3.0.0-preview.1",
     "unity": "2020.1",
     "description": "Distributed load testing framework.",
     "keywords": [ "Scripting" ],
