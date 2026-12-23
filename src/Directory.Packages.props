@@ -5,13 +5,13 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="ConsoleAppFramework" Version="5.7.13" />
-    <PackageVersion Include="MagicOnion" Version="7.10.0" />
-    <PackageVersion Include="MagicOnion.Client" Version="7.10.0" />
-    <PackageVersion Include="MessagePack" Version="3.1.4" />
+    <PackageVersion Include="MagicOnion" Version="8.0.0-preview.1" />
+    <PackageVersion Include="MagicOnion.Client" Version="8.0.0-preview.1" />
+    <PackageVersion Include="MessagePack" Version="4.1.2" />
     <PackageVersion Include="MessagePipe" Version="1.8.1" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.3" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.3" />
     <PackageVersion Include="ObservableCollections" Version="3.3.4" />
-    <PackageVersion Include="UnitGenerator" Version="2.0.0" />
+    <PackageVersion Include="UnitGenerator" Version="2.1.0" />
   </ItemGroup>
 </Project>

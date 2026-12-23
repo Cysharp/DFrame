@@ -15,6 +15,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="MagicOnion" />
+		<PackageReference Include="MessagePack" />
 		<PackageReference Include="MessagePipe" />
 		<PackageReference Include="ObservableCollections" />
 		<PackageReference Include="UnitGenerator">

@@ -250,7 +250,7 @@ namespace DFrame
             var serializerOptions = DFrameResolver.Options;
 #else
             var factoryProvider = DynamicStreamingHubClientFactoryProvider.Instance;
-            var serializerOptions = MessagePackSerializerOptions.Standard;
+            var serializerOptions = MessagePackSerializerOptions.Default;
 #endif
             var connectTask = StreamingHubClient.ConnectAsync<IControllerHub, IWorkerReceiver>(callInvoker, this,
                 option: callOption,
