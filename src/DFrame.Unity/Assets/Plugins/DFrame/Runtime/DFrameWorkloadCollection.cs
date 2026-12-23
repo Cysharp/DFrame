@@ -194,9 +194,9 @@ namespace DFrame
                     }
 
                     var defaultValue = p.HasDefaultValue ? p.DefaultValue : null;
-                    if (parameterType == AllowParameterType.Enum && p.HasDefaultValue)
+                    if (parameterType == AllowParameterType.Enum && defaultValue != null)
                     {
-                        defaultValue = Enum.GetName(elementType, defaultValue!);
+                        defaultValue = Enum.GetName(elementType, defaultValue);
                     }
 
                     return new WorkloadParameterInfo(parameterType.Value, isNullable, isArray, defaultValue, name!, enumNames, enumTypeName);

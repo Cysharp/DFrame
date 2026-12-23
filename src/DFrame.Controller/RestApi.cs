@@ -27,7 +27,7 @@ namespace DFrame
                 if (!ok) return result;
 
                 repeatModeState = new Pages.RepeatModeState(request.Workload, request.Concurrency, request.TotalRequest,
-                    request.IncreaseTotalWorker, workerLimit, request.IncreaseTotalWorker, request.RepeatCount, request.Parameters?.ToArray() ?? Array.Empty<KeyValuePair<string, string?>>());
+                    request.IncreaseTotalRequest, workerLimit, request.IncreaseTotalWorker, request.RepeatCount, request.Parameters?.ToArray() ?? Array.Empty<KeyValuePair<string, string?>>());
                 repeatCancellation = new CancellationTokenSource();
 
                 Action WatchStateChangedForRepeat = null!;
