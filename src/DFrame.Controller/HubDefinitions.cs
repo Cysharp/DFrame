@@ -4,7 +4,7 @@
 // DFrame.Worker does not use implicit using so keep all using.
 using MagicOnion;
 using MessagePack;
-using MessagePack.Formatters;
+using SerializerFoundation;
 using System;
 using System.Buffers;
 using System.Collections.Generic;
@@ -109,7 +109,7 @@ namespace DFrame
         }
     }
 
-    [MessagePackFormatter(typeof(Formatter))]
+    [MessagePackFormatter(typeof(BatchListFormatter<,>))]
     public sealed class BatchList
     {
         long[]? forWrite;
@@ -122,7 +122,7 @@ namespace DFrame
             this.count = 0;
         }
 
-        BatchList(ReadOnlyMemory<byte> data, int count)
+        internal BatchList(ReadOnlyMemory<byte> data, int count)
         {
             this.forRead = data;
             this.count = count;
@@ -153,39 +153,31 @@ namespace DFrame
         {
             this.count = 0;
         }
+    }
 
-        internal class Formatter : IMessagePackFormatter<BatchList>
+    // BatchList is bin of raw(little-endian) long[].
+    internal sealed partial class BatchListFormatter<TWriteBuffer, TReadBuffer> : IMessagePackFormatter<TWriteBuffer, TReadBuffer, BatchList>
+    {
+        public void Initialize(MessagePackFormatterResolver resolver)
         {
-            public void Serialize(ref MessagePackWriter writer, BatchList value, MessagePackSerializerOptions options)
-            {
-                var size = value.count * sizeof(long);
-                writer.WriteBinHeader(size);
+        }
 
-                var span = writer.GetSpan(size);
-                MemoryMarshal.Cast<long, byte>(value.AsSpan()).CopyTo(span);
-                writer.Advance(size);
+        public void Serialize(ref TWriteBuffer buffer, ref SerializeState state, BatchList value)
+        {
+            buffer.WriteBinary(MemoryMarshal.Cast<long, byte>(value.AsSpan()));
+        }
+
+        public void Deserialize(ref TReadBuffer buffer, ref DeserializeState state, ref BatchList value)
+        {
+            if (buffer.TryReadNil())
+            {
+                value = new BatchList(0);
+                return;
             }
 
-            public BatchList Deserialize(ref MessagePackReader reader, MessagePackSerializerOptions options)
-            {
-                var bytes = reader.ReadBytes();
-                if (bytes.HasValue)
-                {
-                    ReadOnlyMemory<byte> memory;
-                    if (bytes.Value.IsSingleSegment)
-                    {
-                        memory = bytes.Value.First;
-                    }
-                    else
-                    {
-                        memory = bytes.Value.ToArray().AsMemory();
-                    }
-                    var size = memory.Length / sizeof(long);
-                    return new BatchList(memory, size);
-                }
-
-                return new BatchList(0);
-            }
+            // allocates new array, the source buffer can not be referenced after deserialize.
+            var bytes = buffer.ReadBinary();
+            value = new BatchList(bytes, bytes.Length / sizeof(long));
         }
     }
 
